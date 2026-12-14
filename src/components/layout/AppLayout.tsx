@@ -3,7 +3,7 @@ import { Outlet } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Navbar } from './Navbar';
 import { MobileNav } from './MobileNav';
-import { Footer } from './Footer';
+import { GlobalSearch, useSearchShortcut } from './GlobalSearch';
 import { PageSkeleton } from '@/components/common/PageSkeleton';
 import { ApplicationFormDialog } from '@/components/applications/ApplicationForm';
 import { useRealtime } from '@/hooks/useRealtime';
@@ -13,6 +13,7 @@ import { useApplicationFormStore } from '@/store/applicationFormStore';
 export function AppLayout() {
   useRealtime();
   useThemeSync();
+  useSearchShortcut();
   const openCreate = useApplicationFormStore((s) => s.openCreate);
 
   return (
@@ -28,9 +29,9 @@ export function AppLayout() {
             <Outlet />
           </Suspense>
         </main>
-        <Footer />
       </div>
       <MobileNav onAddApplication={() => openCreate()} />
+      <GlobalSearch />
       <ApplicationFormDialog />
     </div>
   );

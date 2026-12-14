@@ -8,11 +8,13 @@ interface UIState {
   language: Language;
   sidebarCollapsed: boolean;
   mobileNavOpen: boolean;
+  searchOpen: boolean;
   applicationsView: DefaultView | null;
   setTheme: (theme: AppTheme) => void;
   setLanguage: (language: Language) => void;
   toggleSidebar: () => void;
   setMobileNavOpen: (open: boolean) => void;
+  setSearchOpen: (open: boolean) => void;
   setApplicationsView: (view: DefaultView) => void;
 }
 
@@ -23,11 +25,13 @@ export const useUIStore = create<UIState>()(
       language: 'en',
       sidebarCollapsed: false,
       mobileNavOpen: false,
+      searchOpen: false,
       applicationsView: null,
       setTheme: (theme) => set({ theme }),
       setLanguage: (language) => set({ language }),
       toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
       setMobileNavOpen: (mobileNavOpen) => set({ mobileNavOpen }),
+      setSearchOpen: (searchOpen) => set({ searchOpen }),
       setApplicationsView: (applicationsView) => set({ applicationsView }),
     }),
     {
