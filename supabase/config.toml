@@ -1,0 +1,12 @@
+# Minimal Supabase CLI config for JobTrack Pro.
+# Run `supabase init` if you need the full default config, then merge these sections.
+project_id = "jobtrack-pro"
+
+[functions.send-reminders]
+verify_jwt = false   # protected by CRON_SECRET instead
+
+[functions.daily-summary]
+verify_jwt = false   # protected by CRON_SECRET instead
+
+[functions.delete-account]
+verify_jwt = false  # the function verifies the user's JWT itself (works with new asymmetric JWT keys)
