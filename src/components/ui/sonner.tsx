@@ -11,7 +11,7 @@ export function Toaster(props: ToasterProps) {
       position="top-right"
       richColors
       closeButton
-      toastOptions={{ classNames: { toast: 'rounded-lg shadow-lg' } }}
+      toastOptions={{ classNames: { toast: '!rounded-md !border-0 !shadow-popover' } }}
       {...props}
     />
   );
