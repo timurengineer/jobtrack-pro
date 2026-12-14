@@ -43,7 +43,7 @@ export function ContactList({ applicationId }: { applicationId: string }) {
             {data.map((c) => (
               <li key={c.id} className="flex gap-3 rounded-lg border p-3">
                 <Avatar className="h-10 w-10">
-                  <AvatarFallback className="bg-secondary/15 text-secondary">{initials(c.name)}</AvatarFallback>
+                  <AvatarFallback className="bg-secondary text-foreground/80">{initials(c.name)}</AvatarFallback>
                 </Avatar>
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium">{c.name}</p>

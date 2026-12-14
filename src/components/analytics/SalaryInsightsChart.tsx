@@ -41,7 +41,7 @@ export function SalaryInsightsChart({ stats }: { stats: SalaryStats | null }) {
               }}
             />
             <Bar dataKey="base" stackId="s" fill="transparent" />
-            <Bar dataKey="range" stackId="s" fill="#8B5CF6" radius={[4, 4, 4, 4]} minPointSize={4} />
+            <Bar dataKey="range" stackId="s" fill="#0F9F6E" radius={[4, 4, 4, 4]} minPointSize={4} />
           </BarChart>
         </ResponsiveContainer>
       </div>

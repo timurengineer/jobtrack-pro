@@ -71,7 +71,7 @@ export function RichTextEditor({ id, value, onChange, placeholder, className, mi
   ];
 
   return (
-    <div className={cn('overflow-hidden rounded-lg border border-input bg-background shadow-sm focus-within:ring-2 focus-within:ring-ring', aria['aria-invalid'] && 'border-destructive', className)}>
+    <div className={cn('overflow-hidden rounded-md border border-input bg-background focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/20', aria['aria-invalid'] && 'border-destructive', className)}>
       <div className="flex flex-wrap items-center gap-0.5 border-b bg-muted/40 p-1" role="toolbar" aria-label="Formatting">
         {tools.map(({ label, icon: Icon, action, active }) => (
           <button

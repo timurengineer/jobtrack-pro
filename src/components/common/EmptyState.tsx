@@ -13,18 +13,13 @@ interface EmptyStateProps {
 
 export function EmptyState({ icon: Icon = Inbox, title, description, action, className, compact }: EmptyStateProps) {
   return (
-    <div className={cn('flex flex-col items-center justify-center text-center', compact ? 'gap-2 py-6' : 'gap-3 py-12', className)}>
-      <div className="relative">
-        <div className="absolute inset-0 -z-10 scale-150 rounded-full bg-gradient-to-br from-primary/20 to-brand-violet/20 blur-xl" />
-        <div className={cn('flex items-center justify-center rounded-2xl bg-muted text-muted-foreground', compact ? 'h-10 w-10' : 'h-14 w-14')}>
-          <Icon className={compact ? 'h-5 w-5' : 'h-7 w-7'} aria-hidden />
-        </div>
-      </div>
+    <div className={cn('flex flex-col items-center justify-center text-center', compact ? 'gap-2 py-6' : 'gap-3 py-14', className)}>
+      <Icon className={cn('text-muted-foreground/60', compact ? 'h-6 w-6' : 'h-9 w-9')} strokeWidth={1.5} aria-hidden />
       <div className="space-y-1">
-        <p className={cn('font-semibold', compact ? 'text-sm' : 'text-base')}>{title}</p>
+        <p className={cn('font-medium', compact ? 'text-sm' : 'text-base')}>{title}</p>
         {description && <p className="mx-auto max-w-sm text-sm text-muted-foreground">{description}</p>}
       </div>
-      {action}
+      {action && <div className="mt-1">{action}</div>}
     </div>
   );
 }

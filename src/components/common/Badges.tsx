@@ -1,25 +1,32 @@
+import type { CSSProperties } from 'react';
 import { PRIORITY_META, STATUS_META } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import type { ApplicationPriority, ApplicationStatus } from '@/types';
 
+/** Notion-style colored tag. The tint and text color derive from one hex value in globals.css (.tag). */
+export function Tag({ color, dot, className, children }: { color: string; dot?: boolean; className?: string; children: React.ReactNode }) {
+  return (
+    <span className={cn('tag', className)} style={{ '--tag': color } as CSSProperties}>
+      {dot && <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: color }} aria-hidden />}
+      {children}
+    </span>
+  );
+}
+
 export function StatusBadge({ status, className }: { status: ApplicationStatus; className?: string }) {
   const meta = STATUS_META[status];
   return (
-    <span
-      className={cn('inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium', className)}
-      style={{ backgroundColor: `${meta.color}1F`, color: meta.color }}
-    >
-      <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: meta.color }} aria-hidden />
-      <span className="brightness-[0.85] dark:brightness-125">{meta.label}</span>
-    </span>
+    <Tag color={meta.color} dot className={className}>
+      {meta.label}
+    </Tag>
   );
 }
 
 export function PriorityBadge({ priority, className }: { priority: ApplicationPriority; className?: string }) {
   const meta = PRIORITY_META[priority];
   return (
-    <span className={cn('inline-flex items-center whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium', meta.className, className)}>
+    <Tag color={meta.color} className={className}>
       {meta.label}
-    </span>
+    </Tag>
   );
 }

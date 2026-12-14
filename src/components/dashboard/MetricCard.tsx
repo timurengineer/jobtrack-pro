@@ -13,18 +13,13 @@ interface MetricCardProps {
 
 export function MetricCard({ label, value, icon: Icon, color, hint, loading }: MetricCardProps) {
   return (
-    <div className="group relative overflow-hidden rounded-xl border bg-card p-4 shadow-sm sm:p-5 transition-shadow hover:shadow-md">
-      <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full opacity-10 transition-transform group-hover:scale-110" style={{ backgroundColor: color }} aria-hidden />
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-xs font-medium text-muted-foreground sm:text-sm">{label}</p>
-          {loading ? <Skeleton className="mt-2 h-8 w-16" /> : <p className="mt-1 text-2xl font-bold sm:text-3xl tabular-nums tracking-tight">{value}</p>}
-          {hint && <p className="mt-1 truncate text-xs text-muted-foreground">{hint}</p>}
-        </div>
-        <span className={cn('hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg xs:flex')} style={{ backgroundColor: `${color}1F`, color }}>
-          <Icon className="h-5 w-5" aria-hidden />
-        </span>
-      </div>
+    <div className="rounded-lg border bg-card p-4 transition-colors hover:bg-muted/50">
+      <p className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
+        <Icon className="h-3.5 w-3.5 shrink-0" style={{ color }} aria-hidden />
+        <span className="truncate">{label}</span>
+      </p>
+      {loading ? <Skeleton className="mt-2 h-8 w-16" /> : <p className={cn('mt-1.5 text-[1.75rem] font-semibold leading-tight tabular-nums tracking-tight')}>{value}</p>}
+      {hint && <p className="mt-0.5 truncate text-xs text-muted-foreground">{hint}</p>}
     </div>
   );
 }

@@ -12,14 +12,14 @@ export function StatusDistributionChart({ data, height = 260 }: { data: StatusCo
       <div className="relative w-full sm:w-1/2" style={{ height }} role="img" aria-label={`Status distribution: ${nonZero.map((d) => `${d.label} ${d.count}`).join(', ')}`}>
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
-            <Pie data={nonZero} dataKey="count" nameKey="label" innerRadius="62%" outerRadius="90%" paddingAngle={2} strokeWidth={0}>
+            <Pie data={nonZero} dataKey="count" nameKey="label" innerRadius="70%" outerRadius="92%" paddingAngle={1.5} strokeWidth={0}>
               {nonZero.map((d) => <Cell key={d.status} fill={d.color} />)}
             </Pie>
             <Tooltip {...TOOLTIP} />
           </PieChart>
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-2xl font-bold">{total}</span>
+          <span className="text-2xl font-semibold">{total}</span>
           <span className="text-xs text-muted-foreground">total</span>
         </div>
       </div>
@@ -27,7 +27,7 @@ export function StatusDistributionChart({ data, height = 260 }: { data: StatusCo
         {data.map((d) => (
           <li key={d.status} className="flex items-center justify-between gap-2">
             <span className="flex min-w-0 items-center gap-2">
-              <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: d.color }} aria-hidden />
+              <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: d.color }} aria-hidden />
               <span className="truncate text-muted-foreground">{d.label}</span>
             </span>
             <span className="font-medium tabular-nums">{d.count}</span>

@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { cn, initials } from '@/lib/utils';
 
-const PALETTE = ['#3B82F6', '#8B5CF6', '#10B981', '#F59E0B', '#06B6D4', '#EC4899', '#6366F1', '#14B8A6'];
+const PALETTE = ['#337EA9', '#9065B0', '#0F9F6E', '#D9730D', '#2A9D99', '#C14C8A', '#9F6B53', '#CB912F', '#D44C47'];
 
 function colorFor(name: string) {
   let hash = 0;
@@ -18,7 +18,7 @@ interface CompanyLogoProps {
 
 export function CompanyLogo({ name, logoUrl, size = 'md', className }: CompanyLogoProps) {
   const [failed, setFailed] = useState(false);
-  const dims = size === 'sm' ? 'h-8 w-8 text-xs' : size === 'lg' ? 'h-14 w-14 text-lg' : 'h-10 w-10 text-sm';
+  const dims = size === 'sm' ? 'h-7 w-7 text-[11px]' : size === 'lg' ? 'h-14 w-14 text-lg' : 'h-9 w-9 text-sm';
   if (logoUrl && !failed) {
     return (
       <img
@@ -27,15 +27,15 @@ export function CompanyLogo({ name, logoUrl, size = 'md', className }: CompanyLo
         loading="lazy"
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className={cn('shrink-0 rounded-lg border bg-white object-contain p-0.5', dims, className)}
+        className={cn('shrink-0 rounded-md border bg-white object-contain p-0.5', dims, className)}
       />
     );
   }
   return (
     <div
       aria-hidden
-      className={cn('flex shrink-0 items-center justify-center rounded-lg font-semibold text-white', dims, className)}
-      style={{ backgroundColor: colorFor(name) }}
+      className={cn('tag shrink-0 justify-center !rounded-md !p-0 font-semibold', dims, className)}
+      style={{ '--tag': colorFor(name) } as CSSProperties}
     >
       {initials(name)}
     </div>

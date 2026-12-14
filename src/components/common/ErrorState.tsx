@@ -15,11 +15,11 @@ export function ErrorState({ error, onRetry, title, className }: ErrorStateProps
   const Icon = appError.kind === 'network' ? WifiOff : appError.kind === 'permission' ? ShieldAlert : AlertTriangle;
   return (
     <div role="alert" className={cn('flex flex-col items-center justify-center gap-3 py-12 text-center', className)}>
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
-        <Icon className="h-7 w-7" aria-hidden />
+      <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-destructive/10 text-destructive">
+        <Icon className="h-5 w-5" aria-hidden />
       </div>
       <div className="space-y-1">
-        <p className="font-semibold">{title ?? 'Something went wrong'}</p>
+        <p className="font-medium">{title ?? 'Something went wrong'}</p>
         <p className="mx-auto max-w-md text-sm text-muted-foreground">{appError.message}</p>
       </div>
       {onRetry && (

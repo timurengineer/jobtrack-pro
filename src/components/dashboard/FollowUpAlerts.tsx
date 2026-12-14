@@ -28,7 +28,7 @@ export function FollowUpAlerts({ reminders, noResponse, loading }: FollowUpAlert
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2"><AlarmClock className="h-4 w-4 text-warning" aria-hidden /> Follow-ups needed</CardTitle>
+        <CardTitle className="flex items-center gap-2"><AlarmClock className="h-4 w-4 text-muted-foreground" aria-hidden /> Follow-ups needed</CardTitle>
       </CardHeader>
       <CardContent className="space-y-5">
         {loading ? (
@@ -42,7 +42,7 @@ export function FollowUpAlerts({ reminders, noResponse, loading }: FollowUpAlert
                 {due.map((r) => {
                   const overdue = new Date(r.reminder_date) < now;
                   return (
-                    <li key={r.id} className={cn('flex items-center gap-3 rounded-lg border p-2.5', overdue && 'border-destructive/40 bg-destructive/5')}>
+                    <li key={r.id} className={cn('flex items-center gap-3 rounded-md border p-2.5', overdue && 'border-destructive/30 bg-destructive/5')}>
                       <AlarmClock className={cn('h-4 w-4 shrink-0', overdue ? 'text-destructive' : 'text-warning')} aria-hidden />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium">{r.message}</p>
@@ -62,7 +62,7 @@ export function FollowUpAlerts({ reminders, noResponse, loading }: FollowUpAlert
             )}
             {noResponse.length > 0 && (
               <div className="space-y-2">
-                <p className="flex items-center gap-1.5 text-xs font-semibold uppercase text-muted-foreground">
+                <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                   <MailWarning className="h-3.5 w-3.5 text-destructive" aria-hidden /> No response for {NO_RESPONSE_DAYS}+ days
                 </p>
                 <ul className="space-y-1">

@@ -16,7 +16,7 @@ export function UpcomingInterviews({ interviews, loading }: { interviews: Interv
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2"><CalendarClock className="h-4 w-4 text-secondary" aria-hidden /> Upcoming interviews</CardTitle>
+        <CardTitle className="flex items-center gap-2"><CalendarClock className="h-4 w-4 text-muted-foreground" aria-hidden /> Upcoming interviews</CardTitle>
       </CardHeader>
       <CardContent>
         {loading ? (
@@ -27,9 +27,9 @@ export function UpcomingInterviews({ interviews, loading }: { interviews: Interv
           <ul className="space-y-3">
             {upcoming.map((i) => (
               <li key={i.id} className="flex items-center gap-3">
-                <div className="flex w-12 shrink-0 flex-col items-center rounded-lg border bg-muted/40 py-1">
-                  <span className="text-[10px] font-semibold uppercase text-secondary">{format(new Date(i.interview_date), 'MMM')}</span>
-                  <span className="text-lg font-bold leading-none">{format(new Date(i.interview_date), 'd')}</span>
+                <div className="flex w-11 shrink-0 flex-col items-center overflow-hidden rounded-md border bg-card pb-1">
+                  <span className="w-full bg-destructive/90 py-px text-center text-[10px] font-semibold uppercase text-white">{format(new Date(i.interview_date), 'MMM')}</span>
+                  <span className="mt-0.5 text-base font-semibold leading-none">{format(new Date(i.interview_date), 'd')}</span>
                 </div>
                 <div className="min-w-0 flex-1">
                   <Link to={ROUTES.application(i.application_id)} className="flex items-center gap-2 truncate text-sm font-medium hover:underline">

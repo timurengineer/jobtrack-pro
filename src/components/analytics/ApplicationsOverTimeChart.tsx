@@ -11,15 +11,15 @@ export function ApplicationsOverTimeChart({ data, height = 280 }: { data: TimeSe
         <AreaChart data={data} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
           <defs>
             <linearGradient id="appsFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#3B82F6" stopOpacity={0.35} />
-              <stop offset="100%" stopColor="#3B82F6" stopOpacity={0} />
+              <stop offset="0%" stopColor="#0F9F6E" stopOpacity={0.22} />
+              <stop offset="100%" stopColor="#0F9F6E" stopOpacity={0} />
             </linearGradient>
           </defs>
           <CartesianGrid {...GRID} />
           <XAxis dataKey="label" {...AXIS} interval="preserveStartEnd" minTickGap={24} />
           <YAxis allowDecimals={false} {...AXIS} />
           <Tooltip {...TOOLTIP} formatter={(v: number) => [v, 'Applications']} />
-          <Area type="monotone" dataKey="count" stroke="#3B82F6" strokeWidth={2} fill="url(#appsFill)" />
+          <Area type="monotone" dataKey="count" stroke="#0F9F6E" strokeWidth={2} fill="url(#appsFill)" />
         </AreaChart>
       </ResponsiveContainer>
     </div>
@@ -37,7 +37,7 @@ export function WeeklyBarChart({ data, height = 200 }: { data: TimeSeriesPoint[]
           <XAxis dataKey="label" {...AXIS} />
           <YAxis allowDecimals={false} {...AXIS} />
           <Tooltip {...TOOLTIP} formatter={(v: number) => [v, 'Applications']} />
-          <Bar dataKey="count" fill="#3B82F6" radius={[6, 6, 0, 0]} maxBarSize={36} />
+          <Bar dataKey="count" fill="#0F9F6E" radius={[4, 4, 0, 0]} maxBarSize={36} />
         </BarChart>
       </ResponsiveContainer>
     </div>

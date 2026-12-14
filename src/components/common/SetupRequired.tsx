@@ -4,7 +4,7 @@ import { Logo } from './Logo';
 export function SetupRequired() {
   return (
     <div className="flex min-h-dvh items-center justify-center bg-background p-4">
-      <div className="w-full max-w-lg space-y-5 rounded-xl border bg-card p-6 shadow-sm">
+      <div className="w-full max-w-lg space-y-5 rounded-lg border bg-card p-6">
         <Logo />
         <div className="flex items-start gap-3 rounded-lg bg-warning/10 p-4">
           <Database className="mt-0.5 h-5 w-5 shrink-0 text-warning" aria-hidden />

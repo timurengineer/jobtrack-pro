@@ -9,7 +9,7 @@ interface Props {
 /** offer / non-wishlist applications * 100 */
 export function SuccessRateGauge({ rate, offers, nonWishlist }: Props) {
   const value = Math.round(rate * 10) / 10;
-  const color = value >= 20 ? '#10B981' : value >= 5 ? '#F59E0B' : '#3B82F6';
+  const color = value >= 20 ? '#0F9F6E' : value >= 5 ? '#D9730D' : '#337EA9';
   return (
     <div className="flex flex-col items-center">
       <div className="relative h-48 w-full max-w-[260px]" role="img" aria-label={`Success rate ${value}%`}>
