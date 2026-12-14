@@ -24,15 +24,10 @@ const config: Config = {
         accent: { DEFAULT: 'hsl(var(--accent))', foreground: 'hsl(var(--accent-foreground))' },
         popover: { DEFAULT: 'hsl(var(--popover))', foreground: 'hsl(var(--popover-foreground))' },
         card: { DEFAULT: 'hsl(var(--card))', foreground: 'hsl(var(--card-foreground))' },
-        brand: { violet: '#8B5CF6' },
-        status: {
-          wishlist: '#9CA3AF',
-          applied: '#3B82F6',
-          phone: '#06B6D4',
-          technical: '#F59E0B',
-          final: '#8B5CF6',
-          offer: '#10B981',
-          rejected: '#EF4444',
+        sidebar: {
+          DEFAULT: 'hsl(var(--sidebar))',
+          foreground: 'hsl(var(--sidebar-foreground))',
+          accent: 'hsl(var(--sidebar-accent))',
         },
       },
       borderRadius: {
@@ -41,7 +36,23 @@ const config: Config = {
         sm: 'calc(var(--radius) - 4px)',
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: [
+          'ui-sans-serif',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI Variable Text"',
+          '"Segoe UI"',
+          'Helvetica',
+          '"Apple Color Emoji"',
+          'Arial',
+          'sans-serif',
+          '"Segoe UI Emoji"',
+        ],
+        serif: ['"Lyon-Text"', 'Georgia', 'ui-serif', 'serif'],
+      },
+      boxShadow: {
+        popover: '0 0 0 1px rgb(15 15 15 / 0.05), 0 3px 6px rgb(15 15 15 / 0.1), 0 9px 24px rgb(15 15 15 / 0.2)',
+        card: '0 1px 2px rgb(15 15 15 / 0.06), 0 0 0 1px rgb(15 15 15 / 0.04)',
       },
       keyframes: {
         'accordion-down': { from: { height: '0' }, to: { height: 'var(--radix-accordion-content-height)' } },

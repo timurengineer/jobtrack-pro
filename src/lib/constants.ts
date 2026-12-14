@@ -23,13 +23,13 @@ export const APPLICATION_STATUSES = [
 ] as const satisfies readonly ApplicationStatus[];
 
 export const STATUS_META: Record<ApplicationStatus, { label: string; color: string; order: number }> = {
-  wishlist: { label: 'Wishlist', color: '#9CA3AF', order: 0 },
-  applied: { label: 'Applied', color: '#3B82F6', order: 1 },
-  phone_screen: { label: 'Phone Screen', color: '#06B6D4', order: 2 },
-  technical_interview: { label: 'Technical Interview', color: '#F59E0B', order: 3 },
-  final_interview: { label: 'Final Interview', color: '#8B5CF6', order: 4 },
-  offer: { label: 'Offer', color: '#10B981', order: 5 },
-  rejected: { label: 'Rejected', color: '#EF4444', order: 6 },
+  wishlist: { label: 'Wishlist', color: '#91918E', order: 0 },
+  applied: { label: 'Applied', color: '#337EA9', order: 1 },
+  phone_screen: { label: 'Phone Screen', color: '#2A9D99', order: 2 },
+  technical_interview: { label: 'Technical Interview', color: '#D9730D', order: 3 },
+  final_interview: { label: 'Final Interview', color: '#9065B0', order: 4 },
+  offer: { label: 'Offer', color: '#0F9F6E', order: 5 },
+  rejected: { label: 'Rejected', color: '#D44C47', order: 6 },
 };
 
 export const ACTIVE_STATUSES: ApplicationStatus[] = ['applied', 'phone_screen', 'technical_interview', 'final_interview'];
@@ -42,10 +42,10 @@ export const RESPONSE_STATUSES: ApplicationStatus[] = [
 ];
 
 export const PRIORITIES = ['high', 'medium', 'low'] as const satisfies readonly ApplicationPriority[];
-export const PRIORITY_META: Record<ApplicationPriority, { label: string; color: string; order: number; className: string }> = {
-  high: { label: 'High', color: '#EF4444', order: 0, className: 'bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300' },
-  medium: { label: 'Medium', color: '#F59E0B', order: 1, className: 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300' },
-  low: { label: 'Low', color: '#10B981', order: 2, className: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300' },
+export const PRIORITY_META: Record<ApplicationPriority, { label: string; color: string; order: number }> = {
+  high: { label: 'High', color: '#D44C47', order: 0 },
+  medium: { label: 'Medium', color: '#CB912F', order: 1 },
+  low: { label: 'Low', color: '#91918E', order: 2 },
 };
 
 export const JOB_TYPES = ['full_time', 'part_time', 'contract', 'internship', 'freelance'] as const satisfies readonly JobType[];
@@ -107,10 +107,10 @@ export const NOTIFICATION_TYPE_LABELS: Record<NotificationType, string> = {
 export const DEFAULT_VIEWS = ['kanban', 'table', 'calendar'] as const satisfies readonly DefaultView[];
 
 export const CALENDAR_COLORS = {
-  interview: '#8B5CF6',
-  deadline: '#EF4444',
-  reminder: '#F59E0B',
-  expected_response: '#06B6D4',
+  interview: '#9065B0',
+  deadline: '#D44C47',
+  reminder: '#D9730D',
+  expected_response: '#337EA9',
 } as const;
 
 export const MAX_FILE_SIZE = 5 * 1024 * 1024;

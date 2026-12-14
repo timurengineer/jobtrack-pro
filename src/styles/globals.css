@@ -3,57 +3,64 @@
 @tailwind utilities;
 
 @layer base {
+  /* Notion-inspired warm neutrals with an emerald accent. */
   :root {
-    --background: 210 20% 98%;          /* #F9FAFB */
-    --foreground: 221 39% 11%;          /* #111827 */
+    --background: 0 0% 100%;
+    --foreground: 45 8% 20%;            /* #37352F */
     --card: 0 0% 100%;
-    --card-foreground: 221 39% 11%;
+    --card-foreground: 45 8% 20%;
     --popover: 0 0% 100%;
-    --popover-foreground: 221 39% 11%;
-    --primary: 217 91% 60%;             /* #3B82F6 */
+    --popover-foreground: 45 8% 20%;
+    --primary: 161 94% 27%;             /* emerald, AA with white */
     --primary-foreground: 0 0% 100%;
-    --secondary: 258 90% 66%;           /* #8B5CF6 */
-    --secondary-foreground: 0 0% 100%;
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;     /* #6B7280 */
-    --accent: 220 14% 94%;
-    --accent-foreground: 221 39% 11%;
-    --destructive: 0 84% 60%;           /* #EF4444 */
+    --secondary: 60 5% 94%;             /* #F1F1EF */
+    --secondary-foreground: 45 8% 20%;
+    --muted: 60 9% 97%;                 /* #F7F7F5 */
+    --muted-foreground: 45 2% 46%;      /* #787774 */
+    --accent: 45 8% 94%;
+    --accent-foreground: 45 8% 20%;
+    --destructive: 2 62% 52%;           /* #D44C47 */
     --destructive-foreground: 0 0% 100%;
-    --success: 160 84% 39%;             /* #10B981 */
+    --success: 161 94% 27%;
     --success-foreground: 0 0% 100%;
-    --warning: 38 92% 50%;              /* #F59E0B */
-    --warning-foreground: 221 39% 11%;
-    --border: 220 13% 90%;
-    --input: 220 13% 87%;
-    --ring: 217 91% 60%;
-    --radius: 0.625rem;
+    --warning: 38 62% 49%;
+    --warning-foreground: 45 8% 20%;
+    --border: 60 4% 91%;                /* #E9E9E7 */
+    --input: 60 3% 86%;
+    --ring: 161 70% 38%;
+    --sidebar: 60 9% 97%;
+    --sidebar-foreground: 45 3% 36%;
+    --sidebar-accent: 45 6% 91%;
+    --radius: 0.5rem;
   }
 
   .dark {
-    --background: 221 39% 11%;          /* #111827 */
-    --foreground: 210 20% 96%;
-    --card: 217 33% 15%;
-    --card-foreground: 210 20% 96%;
-    --popover: 217 33% 15%;
-    --popover-foreground: 210 20% 96%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 258 90% 66%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 217 25% 20%;
-    --muted-foreground: 218 11% 70%;
-    --accent: 217 25% 22%;
-    --accent-foreground: 210 20% 96%;
-    --destructive: 0 72% 55%;
+    --background: 0 0% 10%;             /* #191919 */
+    --foreground: 40 6% 86%;
+    --card: 0 0% 12.5%;
+    --card-foreground: 40 6% 86%;
+    --popover: 0 0% 14.5%;
+    --popover-foreground: 40 6% 86%;
+    --primary: 158 64% 52%;             /* emerald-400 */
+    --primary-foreground: 164 86% 9%;
+    --secondary: 0 0% 17%;
+    --secondary-foreground: 40 6% 86%;
+    --muted: 0 0% 12.5%;
+    --muted-foreground: 0 0% 61%;
+    --accent: 0 0% 17%;
+    --accent-foreground: 40 6% 86%;
+    --destructive: 3 72% 60%;
     --destructive-foreground: 0 0% 100%;
-    --success: 160 84% 39%;
-    --success-foreground: 0 0% 100%;
-    --warning: 38 92% 50%;
-    --warning-foreground: 221 39% 11%;
-    --border: 217 25% 24%;
-    --input: 217 25% 28%;
-    --ring: 217 91% 60%;
+    --success: 158 64% 52%;
+    --success-foreground: 164 86% 9%;
+    --warning: 38 70% 55%;
+    --warning-foreground: 0 0% 10%;
+    --border: 0 0% 18.5%;
+    --input: 0 0% 24%;
+    --ring: 158 64% 52%;
+    --sidebar: 0 0% 12.5%;
+    --sidebar-foreground: 0 0% 64%;
+    --sidebar-accent: 0 0% 18%;
   }
 
   * {
@@ -69,6 +76,10 @@
     font-feature-settings: 'cv11', 'ss01';
   }
 
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
@@ -82,8 +93,21 @@
 }
 
 @layer components {
+  /* Notion-like readable page width with generous side padding. */
   .page-container {
-    @apply mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-6xl px-4 pb-16 pt-8 sm:px-10 lg:px-16 lg:pt-12;
+  }
+  .page-container-wide {
+    @apply mx-auto w-full max-w-[1600px] px-4 pb-16 pt-8 sm:px-10 lg:px-12 lg:pt-12;
+  }
+  .tag {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded px-1.5 py-px text-xs font-medium leading-5;
+    background-color: color-mix(in srgb, var(--tag) 16%, transparent);
+    color: color-mix(in srgb, var(--tag) 72%, hsl(var(--foreground)));
+  }
+  .dark .tag {
+    background-color: color-mix(in srgb, var(--tag) 26%, transparent);
+    color: color-mix(in srgb, var(--tag) 55%, white);
   }
   .scrollbar-thin {
     scrollbar-width: thin;
@@ -109,7 +133,7 @@
   --fc-page-bg-color: hsl(var(--card));
   --fc-neutral-bg-color: hsl(var(--muted));
   --fc-list-event-hover-bg-color: hsl(var(--accent));
-  --fc-today-bg-color: hsl(var(--primary) / 0.08);
+  --fc-today-bg-color: hsl(var(--primary) / 0.06);
   --fc-button-bg-color: hsl(var(--card));
   --fc-button-border-color: hsl(var(--border));
   --fc-button-text-color: hsl(var(--foreground));
@@ -121,16 +145,16 @@
   font-size: 0.85rem;
 }
 .fc .fc-button {
-  @apply rounded-md text-sm font-medium capitalize shadow-sm;
+  @apply rounded-md text-sm font-medium capitalize shadow-none;
 }
 .fc .fc-button-primary:not(:disabled).fc-button-active {
-  color: #fff;
+  color: hsl(var(--primary-foreground));
 }
 .fc .fc-toolbar-title {
   @apply text-lg font-semibold;
 }
 .fc .fc-event {
-  @apply cursor-pointer rounded px-1;
+  @apply cursor-pointer rounded px-1 text-xs font-medium;
 }
 .fc .fc-daygrid-day-number,
 .fc .fc-col-header-cell-cushion {
