@@ -52,7 +52,7 @@ export function LoginForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
       {formError && (
-        <div role="alert" className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+        <div role="alert" className="flex items-start gap-2 rounded-md bg-destructive/10 p-3 text-sm text-destructive">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           <div>
             {formError}
@@ -72,13 +72,13 @@ export function LoginForm() {
           <PasswordInput autoComplete="current-password" placeholder="••••••••" {...register('password')} />
         </FormField>
         <div className="text-right">
-          <Link to={ROUTES.forgotPassword} className="text-xs font-medium text-primary hover:underline">
+          <Link to={ROUTES.forgotPassword} className="text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">
             Forgot password?
           </Link>
         </div>
       </div>
-      <Button type="submit" className="w-full" loading={isSubmitting}>
-        Log in
+      <Button type="submit" className="h-10 w-full" loading={isSubmitting}>
+        Continue with email
       </Button>
     </form>
   );

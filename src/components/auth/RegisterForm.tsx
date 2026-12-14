@@ -40,9 +40,9 @@ export function RegisterForm() {
 
   if (sentTo) {
     return (
-      <div className="space-y-4 rounded-xl border bg-card p-5 text-center" role="status">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-success/15 text-success">
-          <MailCheck className="h-6 w-6" aria-hidden />
+      <div className="space-y-4 rounded-lg border bg-muted/60 p-5 text-center" role="status">
+        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-success/15 text-success">
+          <MailCheck className="h-5 w-5" aria-hidden />
         </div>
         <div className="space-y-1">
           <p className="font-semibold">Check your inbox</p>
@@ -71,7 +71,7 @@ export function RegisterForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
       {formError && (
-        <div role="alert" className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+        <div role="alert" className="flex items-start gap-2 rounded-md bg-destructive/10 p-3 text-sm text-destructive">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           {formError}
         </div>
@@ -88,7 +88,7 @@ export function RegisterForm() {
       <FormField id="confirm_password" label="Confirm password" error={errors.confirm_password?.message} required>
         <PasswordInput autoComplete="new-password" {...register('confirm_password')} />
       </FormField>
-      <Button type="submit" className="w-full" loading={isSubmitting}>
+      <Button type="submit" className="h-10 w-full" loading={isSubmitting}>
         Create account
       </Button>
     </form>

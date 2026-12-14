@@ -29,9 +29,9 @@ export function ForgotPasswordForm() {
 
   if (sent) {
     return (
-      <div className="space-y-3 rounded-xl border bg-card p-5 text-center" role="status">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/15 text-primary">
-          <MailCheck className="h-6 w-6" aria-hidden />
+      <div className="space-y-3 rounded-lg border bg-muted/60 p-5 text-center" role="status">
+        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary">
+          <MailCheck className="h-5 w-5" aria-hidden />
         </div>
         <p className="font-semibold">Reset link sent</p>
         <p className="text-sm text-muted-foreground">
@@ -44,7 +44,7 @@ export function ForgotPasswordForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
       {formError && (
-        <div role="alert" className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+        <div role="alert" className="flex items-start gap-2 rounded-md bg-destructive/10 p-3 text-sm text-destructive">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           {formError}
         </div>

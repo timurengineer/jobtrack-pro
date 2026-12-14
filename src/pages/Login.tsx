@@ -6,12 +6,12 @@ import { ROUTES } from '@/lib/constants';
 export default function Login() {
   return (
     <AuthForm
-      title="Welcome back"
-      description="Log in to continue tracking your applications."
+      title="Log in to JobTrack"
+      description="Your job search, organized in one calm place."
       footer={
         <>
           Don't have an account?{' '}
-          <Link to={ROUTES.register} className="font-medium text-primary hover:underline">
+          <Link to={ROUTES.register} className="font-medium text-foreground underline underline-offset-2 hover:text-primary">
             Sign up
           </Link>
         </>

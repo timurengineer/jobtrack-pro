@@ -13,7 +13,7 @@ export function RouteErrorBoundary() {
 
   return (
     <div className="flex min-h-dvh items-center justify-center p-4">
-      <div role="alert" className="w-full max-w-md space-y-4 rounded-xl border bg-card p-6 text-center shadow-sm">
+      <div role="alert" className="w-full max-w-md space-y-4 rounded-lg border bg-card p-6 text-center">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
           <AlertTriangle className="h-6 w-6" aria-hidden />
         </div>
