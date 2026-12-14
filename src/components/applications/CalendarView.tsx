@@ -137,7 +137,7 @@ export function CalendarView({ applications }: CalendarViewProps) {
   }
 
   if (interviews.isLoading || reminders.isLoading) {
-    return <Skeleton className="h-[640px] w-full rounded-xl" />;
+    return <Skeleton className="h-[640px] w-full rounded-lg" />;
   }
 
   return (
@@ -151,7 +151,7 @@ export function CalendarView({ applications }: CalendarViewProps) {
         ))}
         <li className="ml-auto hidden sm:block">Drag events to reschedule</li>
       </ul>
-      <div className="rounded-xl border bg-card p-2 shadow-sm sm:p-4">
+      <div className="rounded-lg border bg-card p-2 sm:p-4">
         <FullCalendar
           key={isMobile ? 'm' : 'd'}
           plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}

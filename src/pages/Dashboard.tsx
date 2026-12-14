@@ -34,12 +34,13 @@ export default function Dashboard() {
   return (
     <div className="page-container">
       <PageHeader
-        title={firstName ? `${t('dashboard.welcome')}, ${firstName} 👋` : t('dashboard.title')}
+        icon="👋"
+        title={firstName ? `${t('dashboard.welcome')}, ${firstName}` : t('dashboard.title')}
         description={t('dashboard.subtitle')}
         actions={
           <>
             <ExportMenu applications={dash.applications} label="Report" />
-            <Button onClick={() => openCreate()}><Plus /> {t('action.add_application')}</Button>
+            <Button onClick={() => openCreate()}><Plus /> {t('nav.new')}</Button>
           </>
         }
       />
@@ -49,11 +50,11 @@ export default function Dashboard() {
       ) : (
         <div className="space-y-6">
           <section aria-label="Key metrics" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
-            <MetricCard label={t('metric.total')} value={dash.metrics.total} icon={Briefcase} color="#3B82F6" loading={dash.isLoading} />
-            <MetricCard label={t('metric.active')} value={dash.metrics.active} icon={Zap} color="#06B6D4" loading={dash.isLoading} hint="Applied through final interview" />
-            <MetricCard label={t('metric.interviews')} value={dash.metrics.interviewsScheduled} icon={CalendarCheck} color="#8B5CF6" loading={dash.isLoading} hint="Upcoming" />
-            <MetricCard label={t('metric.offers')} value={dash.metrics.offers} icon={Trophy} color="#10B981" loading={dash.isLoading} />
-            <MetricCard label={t('metric.success')} value={`${dash.metrics.successRate.toFixed(1)}%`} icon={Target} color="#F59E0B" loading={dash.isLoading} hint={`${dash.metrics.offers} / ${nonWishlist} submitted`} />
+            <MetricCard label={t('metric.total')} value={dash.metrics.total} icon={Briefcase} color="#337EA9" loading={dash.isLoading} />
+            <MetricCard label={t('metric.active')} value={dash.metrics.active} icon={Zap} color="#2A9D99" loading={dash.isLoading} hint="Applied through final interview" />
+            <MetricCard label={t('metric.interviews')} value={dash.metrics.interviewsScheduled} icon={CalendarCheck} color="#9065B0" loading={dash.isLoading} hint="Upcoming" />
+            <MetricCard label={t('metric.offers')} value={dash.metrics.offers} icon={Trophy} color="#0F9F6E" loading={dash.isLoading} />
+            <MetricCard label={t('metric.success')} value={`${dash.metrics.successRate.toFixed(1)}%`} icon={Target} color="#D9730D" loading={dash.isLoading} hint={`${dash.metrics.offers} / ${nonWishlist} submitted`} />
           </section>
 
           {!dash.isLoading && dash.applications.length === 0 ? (
@@ -69,7 +70,7 @@ export default function Dashboard() {
             </Card>
           ) : dash.isLoading ? (
             <div className="grid gap-4 lg:grid-cols-3">
-              {[0, 1, 2].map((i) => <Skeleton key={i} className="h-72 rounded-xl" />)}
+              {[0, 1, 2].map((i) => <Skeleton key={i} className="h-72 rounded-lg" />)}
             </div>
           ) : (
             <QuickStats week={dash.week} timeline={dash.timeline} status={dash.status} />

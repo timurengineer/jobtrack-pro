@@ -45,24 +45,11 @@ export default function Applications() {
   const total = (data ?? []).filter((a) => filters.showArchived || !a.is_archived).length;
 
   return (
-    <div className="page-container">
-      <PageHeader
-        title={t('applications.title')}
-        description={t('applications.subtitle')}
-        actions={
-          <>
-            <ExportMenu applications={visible} scope={activeFilterCount(filters) || filters.search ? `${visible.length} filtered` : `All ${visible.length}`} />
-            <Button onClick={() => openCreate()}><Plus /> {t('action.add_application')}</Button>
-          </>
-        }
-      />
+    <div className="page-container-wide">
+      <PageHeader icon="💼" title={t('applications.title')} description={t('applications.subtitle')} className="mb-6" />
 
-      <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-          <ApplicationSearch />
-          <ApplicationFilters />
-        </div>
-        <div className="inline-flex self-start rounded-lg border bg-muted p-1" role="tablist" aria-label="View">
+      <div className="mb-4 flex flex-col gap-2 border-b lg:flex-row lg:items-end lg:justify-between">
+        <div className="-mb-px flex items-stretch gap-1" role="tablist" aria-label="View">
           {VIEWS.map(({ value, icon: Icon, key }) => (
             <button
               key={value}
@@ -70,13 +57,28 @@ export default function Applications() {
               aria-selected={view === value}
               onClick={() => setView(value)}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                view === value ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
+                'inline-flex h-9 items-center gap-1.5 border-b-2 px-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
+                view === value ? 'border-foreground text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground',
               )}
             >
               <Icon className="h-4 w-4" aria-hidden /> {t(key)}
             </button>
           ))}
+        </div>
+        <div className="flex flex-col gap-1.5 pb-2 sm:flex-row sm:flex-wrap sm:items-center">
+          <ApplicationSearch />
+          <div className="flex flex-wrap items-center gap-1">
+            <ApplicationFilters />
+            <ExportMenu
+              size="sm"
+              variant="ghost"
+              applications={visible}
+              scope={activeFilterCount(filters) || filters.search ? `${visible.length} filtered` : `All ${visible.length}`}
+            />
+            <Button size="sm" onClick={() => openCreate()} className="ml-1">
+              <Plus /> {t('nav.new')}
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -84,9 +86,9 @@ export default function Applications() {
         <ErrorState error={error} onRetry={() => refetch()} />
       ) : isLoading ? (
         view === 'kanban' ? (
-          <div className="flex gap-3 overflow-hidden">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-96 w-[280px] shrink-0 rounded-xl" />)}</div>
+          <div className="flex gap-3 overflow-hidden">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-96 w-[280px] shrink-0 rounded-lg" />)}</div>
         ) : (
-          <Skeleton className="h-[480px] rounded-xl" />
+          <Skeleton className="h-[480px] rounded-lg" />
         )
       ) : total === 0 ? (
         <EmptyState
@@ -101,7 +103,7 @@ export default function Applications() {
             <EmptyState title="No matching applications" description="Try adjusting your search or filters." action={<Button variant="outline" onClick={resetFilters}>Clear filters</Button>} />
           ) : (
             <>
-              <p className="mb-3 text-sm text-muted-foreground" aria-live="polite">
+              <p className="mb-3 text-xs text-muted-foreground" aria-live="polite">
                 Showing {visible.length} of {total} application{total === 1 ? '' : 's'}
               </p>
               {view === 'kanban' && <KanbanBoard applications={visible} />}

@@ -22,7 +22,7 @@ export default function Settings() {
 
   return (
     <div className="page-container max-w-5xl">
-      <PageHeader title={t('settings.title')} description={t('settings.subtitle')} />
+      <PageHeader icon="⚙️" title={t('settings.title')} description={t('settings.subtitle')} />
       <Tabs value={tab} onValueChange={(v) => setParams({ tab: v }, { replace: true })}>
         <TabsList>
           <TabsTrigger value="profile"><User /> Profile</TabsTrigger>
@@ -32,7 +32,7 @@ export default function Settings() {
         {error ? (
           <ErrorState error={error} onRetry={() => refetch()} />
         ) : isLoading || !profile ? (
-          <Skeleton className="mt-4 h-[480px] rounded-xl" />
+          <Skeleton className="mt-4 h-[480px] rounded-lg" />
         ) : (
           <>
             <TabsContent value="profile"><ProfileSettings profile={profile} authEmail={user?.email ?? ''} /></TabsContent>

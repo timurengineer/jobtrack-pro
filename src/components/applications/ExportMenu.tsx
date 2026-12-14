@@ -13,10 +13,11 @@ interface ExportMenuProps {
   label?: string;
   scope?: string;
   size?: 'default' | 'sm';
+  variant?: 'outline' | 'ghost';
 }
 
 /** CSV / Excel / PDF export for any list of applications (all, filtered or selected). */
-export function ExportMenu({ applications, label = 'Export', scope, size = 'default' }: ExportMenuProps) {
+export function ExportMenu({ applications, label = 'Export', scope, size = 'default', variant = 'outline' }: ExportMenuProps) {
   const [busy, setBusy] = useState(false);
 
   const run = async (kind: 'csv' | 'xlsx' | 'pdf') => {
@@ -45,7 +46,7 @@ export function ExportMenu({ applications, label = 'Export', scope, size = 'defa
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size={size} loading={busy}>
+        <Button variant={variant} size={size} loading={busy}>
           {!busy && <Download />} {label}
         </Button>
       </DropdownMenuTrigger>

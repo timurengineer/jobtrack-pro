@@ -83,13 +83,13 @@ export function KanbanBoard({ applications }: KanbanBoardProps) {
         },
       }}
     >
-      <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8" style={{ minHeight: 'calc(100dvh - 300px)' }}>
+      <div className="-mx-4 flex snap-x gap-2.5 overflow-x-auto px-4 pb-4 sm:-mx-10 sm:px-10 lg:-mx-12 lg:px-12" style={{ minHeight: 'calc(100dvh - 300px)' }}>
         {APPLICATION_STATUSES.map((status) => (
           <KanbanColumn key={status} status={status} applications={columns[status]} onAdd={openCreate} />
         ))}
       </div>
       <DragOverlay dropAnimation={{ duration: 180, easing: 'ease-out' }}>
-        {active ? <div className="w-[264px] sm:w-[284px]"><ApplicationCardContent application={active} overlay /></div> : null}
+        {active ? <div className="w-[264px] sm:w-[280px]"><ApplicationCardContent application={active} overlay /></div> : null}
       </DragOverlay>
     </DndContext>
   );

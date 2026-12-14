@@ -95,7 +95,7 @@ export function ApplicationDetail({ application: a }: { application: Application
               </SelectContent>
             </Select>
             <Button variant="outline" onClick={() => openEdit(a)}><Pencil /> Edit</Button>
-            <Button variant="destructive" onClick={() => setConfirm(true)}><Trash2 /> Delete</Button>
+            <Button variant="outline" className="text-destructive hover:bg-destructive/10 hover:text-destructive" onClick={() => setConfirm(true)}><Trash2 /> Delete</Button>
           </div>
         </div>
       </div>
@@ -216,7 +216,7 @@ export function ApplicationDetail({ application: a }: { application: Application
 
 function QuickStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border bg-card p-4 shadow-sm">
+    <div className="rounded-lg border bg-card p-4">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="mt-1 text-2xl font-bold">{value}</p>
     </div>

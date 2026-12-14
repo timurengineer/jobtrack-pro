@@ -19,15 +19,15 @@ export function ApplicationSearch() {
   useEffect(() => setValue(search), [search]);
 
   return (
-    <div className="relative w-full sm:w-64 sm:shrink-0">
-      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+    <div className="relative w-full sm:w-56 sm:shrink-0">
+      <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
       <Input
         type="search"
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder={t('search.placeholder')}
         aria-label="Search applications"
-        className="pl-9 pr-8"
+        className="h-8 border-transparent bg-muted pl-8 pr-8 focus-visible:bg-background"
       />
       {value && (
         <button

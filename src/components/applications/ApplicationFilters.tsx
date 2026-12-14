@@ -38,8 +38,8 @@ function Chip({ active, onClick, children, color }: { active: boolean; onClick: 
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        active ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:bg-accent',
+        'inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        active ? 'border-foreground/30 bg-accent text-foreground' : 'border-border text-muted-foreground hover:bg-accent',
       )}
     >
       {color && <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} aria-hidden />}
@@ -56,9 +56,9 @@ export function ApplicationFilters() {
     <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
       <Popover>
         <PopoverTrigger asChild>
-          <Button variant="outline" aria-label={`Filters${count ? `, ${count} active` : ''}`}>
+          <Button variant="ghost" size="sm" className={cn(count > 0 && 'text-primary hover:text-primary')} aria-label={`Filters${count ? `, ${count} active` : ''}`}>
             <Filter /> Filters
-            {count > 0 && <span className="rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground">{count}</span>}
+            {count > 0 && <span className="rounded bg-primary/10 px-1 text-[11px] font-semibold">{count}</span>}
           </Button>
         </PopoverTrigger>
         <PopoverContent align="start" className="w-[min(92vw,380px)] space-y-4">
@@ -150,7 +150,7 @@ export function ApplicationFilters() {
 
       <div className="flex items-center gap-1">
         <Select value={sort.field} onValueChange={(v) => setSort({ ...sort, field: v as SortField })}>
-          <SelectTrigger className="w-[150px]" aria-label="Sort by">
+          <SelectTrigger className="h-8 w-[140px] border-transparent text-muted-foreground hover:bg-accent focus:text-foreground" aria-label="Sort by">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -162,9 +162,8 @@ export function ApplicationFilters() {
           </SelectContent>
         </Select>
         <Button
-          variant="outline"
+          variant="ghost"
           size="icon"
-          className="h-10 w-10"
           onClick={() => setSort({ ...sort, direction: sort.direction === 'asc' ? 'desc' : 'asc' })}
           aria-label={`Sort direction: ${sort.direction === 'asc' ? 'ascending' : 'descending'}`}
           title={sort.direction === 'asc' ? 'Ascending' : 'Descending'}

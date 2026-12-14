@@ -5,7 +5,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { Calendar, DollarSign, MapPin } from 'lucide-react';
 import { CompanyLogo } from '@/components/common/CompanyLogo';
 import { PriorityBadge, StatusBadge } from '@/components/common/Badges';
-import { PRIORITY_META, ROUTES } from '@/lib/constants';
+import { ROUTES } from '@/lib/constants';
 import { cn, formatDate, formatSalaryRange } from '@/lib/utils';
 import type { Application } from '@/types';
 import { ApplicationActions } from './ApplicationActions';
@@ -21,15 +21,14 @@ export const ApplicationCardContent = memo(function ApplicationCardContent({ app
   return (
     <div
       className={cn(
-        'group relative rounded-lg border border-l-4 bg-card p-3 shadow-sm transition-shadow hover:shadow-md',
-        overlay && 'rotate-2 shadow-xl ring-2 ring-primary',
+        'group relative cursor-pointer rounded-md bg-card p-2.5 shadow-card transition-colors hover:bg-muted dark:bg-[#252525] dark:hover:bg-[#2c2c2c]',
+        overlay && 'rotate-1 shadow-popover',
       )}
-      style={{ borderLeftColor: PRIORITY_META[a.priority].color }}
     >
       <div className="flex items-start gap-3">
         <CompanyLogo name={a.company_name} logoUrl={a.company_logo_url} size="sm" />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold">{a.company_name}</p>
+          <p className="truncate text-sm font-medium">{a.company_name}</p>
           <p className="truncate text-xs text-muted-foreground">{a.position}</p>
         </div>
         {!overlay && (
@@ -38,7 +37,7 @@ export const ApplicationCardContent = memo(function ApplicationCardContent({ app
           </div>
         )}
       </div>
-      <dl className="mt-3 space-y-1 text-xs text-muted-foreground">
+      <dl className="mt-2 space-y-0.5 text-xs text-muted-foreground">
         {salary !== '—' && (
           <div className="flex items-center gap-1.5">
             <dt className="sr-only">Salary</dt>
@@ -61,7 +60,7 @@ export const ApplicationCardContent = memo(function ApplicationCardContent({ app
           </div>
         )}
       </dl>
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+      <div className="mt-2 flex flex-wrap items-center gap-1">
         <PriorityBadge priority={a.priority} />
         {showStatus && <StatusBadge status={a.status} />}
       </div>

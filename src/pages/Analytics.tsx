@@ -99,6 +99,7 @@ export default function Analytics() {
   return (
     <div className="page-container">
       <PageHeader
+        icon="📊"
         title={t('analytics.title')}
         description={t('analytics.subtitle')}
         actions={<Button variant="outline" onClick={exportPdf} loading={exporting} disabled={!a.applications.length}>{!exporting && <FileDown />} PDF summary</Button>}
@@ -155,7 +156,7 @@ export default function Analytics() {
       {a.error ? (
         <ErrorState error={a.error} onRetry={a.refetch} />
       ) : a.isLoading ? (
-        <div className="grid gap-4 lg:grid-cols-2">{Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-80 rounded-xl" />)}</div>
+        <div className="grid gap-4 lg:grid-cols-2">{Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-80 rounded-lg" />)}</div>
       ) : (
         <div className="grid gap-4 lg:grid-cols-3">
           <Card className="lg:col-span-2">

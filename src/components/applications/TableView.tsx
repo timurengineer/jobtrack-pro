@@ -61,7 +61,7 @@ export function TableView({ applications }: TableViewProps) {
       <BulkActions selected={selected} onClear={clearSelected} />
 
       {/* Desktop / tablet table */}
-      <div className="hidden overflow-hidden rounded-xl border bg-card shadow-sm md:block">
+      <div className="hidden overflow-hidden rounded-lg border bg-card md:block">
         <Table>
           <TableHeader className="bg-muted/40">
             <TableRow className="hover:bg-transparent">
@@ -129,7 +129,7 @@ export function TableView({ applications }: TableViewProps) {
         {rows.map((a) => {
           const isSelected = selectedIds.includes(a.id);
           return (
-            <li key={a.id} className={cn('rounded-lg border bg-card p-3 shadow-sm', isSelected && 'ring-2 ring-primary')}>
+            <li key={a.id} className={cn('rounded-lg border bg-card p-3', isSelected && 'ring-2 ring-primary')}>
               <div className="flex items-start gap-3">
                 <Checkbox className="mt-1" checked={isSelected} onCheckedChange={() => toggleSelected(a.id)} aria-label={`Select ${a.company_name}`} />
                 <button type="button" className="flex min-w-0 flex-1 items-start gap-3 text-left" onClick={() => navigate(ROUTES.application(a.id))}>
